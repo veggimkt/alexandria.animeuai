@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ MISSÃO DESBLOQUEADA — Alexandria Burger × Anime Uai</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --o:#E8540A;--od:#B33F00;--ol:#FF7A38;
+  --p:#6C2BD9;--pl:#9B59F5;--pd:#4A1FA0;
+  --r:#E8281A;
+  --wh:#FFFFFF;
+  --bk:#1a0a00;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--o);color:var(--wh);overflow-x:hidden}
+
+/* ══ BOOT ═════════════════════════════════════════════════ */
+#boot{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--p);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;
+  animation:boot-out .4s ease-in 2.4s forwards;
+}
+@keyframes boot-out{to{opacity:0;pointer-events:none;visibility:hidden}}
+.boot-title{font-family:'Bangers',cursive;font-size:2rem;letter-spacing:.1em;color:var(--wh);text-align:center;line-height:1.1}
+.boot-title span{color:#FFDD00}
+.boot-bar-bg{width:240px;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.boot-bar{height:100%;background:linear-gradient(90deg,var(--o),#FFDD00);border-radius:99px;animation:bload 2.2s ease forwards}
+@keyframes bload{from{width:0}to{width:100%}}
+.boot-sub{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:rgba(255,255,255,.5);letter-spacing:.1em}
+
+/* ══ HERO ═════════════════════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem 1.25rem 3.5rem;text-align:center;
+  background:var(--o);
+}
+
+/* burst rays */
+.hero-burst{
+  position:absolute;inset:0;
+  background:repeating-conic-gradient(
+    from 0deg at 50% 40%,
+    rgba(255,255,255,.18) 0deg, rgba(255,255,255,.18) 5deg,
+    transparent 5deg, transparent 10deg
+  );
+}
+
+/* dark vignette */
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 85% 85% at 50% 40%, transparent 40%, rgba(0,0,0,.35) 100%);
+  pointer-events:none;
+}
+
+.hero>*{position:relative;z-index:2}
+
+/* clouds */
+.cloud{
+  position:absolute;z-index:1;
+  background:var(--wh);border-radius:50%;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.15));
+}
+.cloud::before,.cloud::after{content:'';position:absolute;background:var(--wh);border-radius:50%}
+.c1{width:90px;height:45px;top:8%;left:-18px}
+.c1::before{width:55px;height:55px;top:-22px;left:10px}
+.c1::after{width:40px;height:40px;top:-14px;left:38px}
+.c2{width:70px;height:35px;top:12%;right:-10px}
+.c2::before{width:45px;height:45px;top:-18px;left:8px}
+.c2::after{width:30px;height:30px;top:-10px;left:32px}
+.c3{width:80px;height:38px;bottom:22%;left:-15px;opacity:.7}
+.c3::before{width:48px;height:48px;top:-20px;left:12px}
+.c3::after{width:35px;height:35px;top:-12px;left:36px}
+.c4{width:65px;height:30px;bottom:18%;right:-8px;opacity:.7}
+.c4::before{width:40px;height:40px;top:-16px;left:8px}
+.c4::after{width:28px;height:28px;top:-9px;left:28px}
+
+/* collab badge */
+.collab{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--p);border:3px solid var(--wh);
+  border-radius:12px;padding:.4rem 1.1rem;
+  font-family:'Bangers',cursive;font-size:1rem;letter-spacing:.06em;
+  color:var(--wh);margin-bottom:1.25rem;
+  box-shadow:3px 3px 0 rgba(0,0,0,.25);
+  animation:pop .4s ease 2.6s both;
+}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+/* unlocked */
+.unlocked{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#FFDD00;border:3px solid var(--bk);
+  border-radius:10px;padding:.35rem 1rem;
+  font-family:'Bangers',cursive;font-size:.95rem;letter-spacing:.08em;
+  color:var(--bk);margin-bottom:.75rem;
+  box-shadow:3px 3px 0 rgba(0,0,0,.3);
+  animation:pop .4s ease 2.75s both;
+}
+
+.hero-title{
+  font-family:'Bangers',cursive;
+  font-size:clamp(3rem,17vw,6rem);
+  line-height:.9;letter-spacing:.03em;
+  margin-bottom:.5rem;
+  animation:pop .4s ease 2.9s both;
+  -webkit-text-stroke:3px rgba(0,0,0,.3);
+}
+.hero-title .t1{display:block;color:var(--wh)}
+.hero-title .t2{
+  display:block;color:#FFDD00;
+  -webkit-text-stroke:3px var(--bk);
+  text-shadow:4px 4px 0 var(--od);
+}
+
+.hero-sub{
+  font-size:.95rem;font-weight:700;
+  color:rgba(255,255,255,.9);line-height:1.55;
+  max-width:290px;margin-bottom:2rem;
+  animation:pop .4s ease 3.05s both;
+  text-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+
+/* big discount */
+.discount-hero{
+  background:var(--p);
+  border:4px solid var(--wh);border-radius:20px;
+  padding:1.25rem 2rem;margin-bottom:2rem;
+  box-shadow:5px 5px 0 rgba(0,0,0,.3);
+  animation:pop .4s ease 3.2s both;
+}
+.dh-label{font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.12em;opacity:.7;margin-bottom:.2rem}
+.dh-pct{font-family:'Bangers',cursive;font-size:clamp(4.5rem,22vw,7.5rem);line-height:1;color:#FFDD00;-webkit-text-stroke:2px var(--pd);text-shadow:4px 4px 0 var(--pd)}
+.dh-desc{font-family:'Bangers',cursive;font-size:1.3rem;letter-spacing:.04em;opacity:.9}
+
+.scroll-cue{
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  color:rgba(255,255,255,.6);font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.1em;
+  animation:pop .4s ease 3.35s both;
+}
+.scroll-cue svg{animation:bounce 1.8s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ══ SECTIONS ════════════════════════════════════════════ */
+
+/* purple band divider */
+.band{
+  background:var(--p);
+  border-top:4px solid var(--wh);border-bottom:4px solid var(--wh);
+  padding:.6rem 1.5rem;text-align:center;
+  font-family:'Bangers',cursive;font-size:1rem;letter-spacing:.15em;
+  color:var(--wh);
+}
+
+.section{
+  position:relative;overflow:hidden;
+  padding:2.5rem 1.25rem;
+  max-width:480px;margin:0 auto;
+}
+
+/* ── MISSÃO 01 ── */
+.m1-bg{background:var(--o)}
+.m1-bg .hero-burst{opacity:.35}
+
+.mission-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--p);border:3px solid var(--wh);
+  border-radius:10px;padding:.35rem 1rem;
+  font-family:'Bangers',cursive;font-size:.95rem;letter-spacing:.08em;
+  color:var(--wh);margin-bottom:1rem;
+  box-shadow:3px 3px 0 rgba(0,0,0,.25);
+}
+
+.sec-title{
+  font-family:'Bangers',cursive;
+  font-size:clamp(2.2rem,10vw,3.2rem);letter-spacing:.03em;line-height:.95;
+  color:var(--wh);-webkit-text-stroke:2px rgba(0,0,0,.2);
+  margin-bottom:1.2rem;
+}
+
+.manga-card{
+  background:var(--wh);border:3px solid var(--bk);border-radius:18px;
+  padding:1.5rem 1.4rem;
+  box-shadow:5px 5px 0 rgba(0,0,0,.25);
+  position:relative;overflow:hidden;
+}
+.manga-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--o) 0,var(--o) 12px,var(--p) 12px,var(--p) 24px);
+}
+
+.manga-card p{color:#333;font-size:.93rem;line-height:1.65;margin-bottom:.85rem}
+.manga-card p:last-child{margin-bottom:0}
+.mhl{color:var(--o);font-weight:900}
+.mhlp{color:var(--p);font-weight:900}
+
+.how-pill{
+  background:var(--p);border-radius:12px;padding:1rem 1.1rem;
+  margin-top:.5rem;
+}
+.how-pill p{color:rgba(255,255,255,.85)!important;font-size:.88rem!important;margin:0!important}
+.how-pill strong{color:var(--wh);display:block;font-family:'Bangers',cursive;font-size:1rem;letter-spacing:.06em;margin-bottom:.3rem}
+
+.fine-txt{color:#999!important;font-size:.78rem!important;margin-top:.75rem!important}
+
+/* ── MISSÃO 02 COSPLAY ── */
+.m2-bg{background:var(--p);position:relative}
+.m2-burst{
+  position:absolute;inset:0;
+  background:repeating-conic-gradient(
+    from 0deg at 50% 40%,
+    rgba(255,255,255,.12) 0deg,rgba(255,255,255,.12) 5deg,
+    transparent 5deg,transparent 10deg
+  );
+}
+
+.m2-bg .sec-title{color:#FFDD00;-webkit-text-stroke:2px var(--pd)}
+
+.steps{display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.25rem}
+.step{display:flex;align-items:flex-start;gap:.9rem}
+.snum{
+  flex-shrink:0;width:38px;height:38px;border-radius:10px;
+  background:#FFDD00;border:3px solid var(--bk);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bangers',cursive;font-size:1.3rem;color:var(--bk);
+  box-shadow:3px 3px 0 rgba(0,0,0,.3);
+}
+.stxt{font-size:.92rem;color:rgba(255,255,255,.85);line-height:1.5;padding-top:.4rem}
+.stxt strong{color:var(--wh)}
+.stxt .ig{color:#FFDD00;font-weight:900}
+
+.reward-card{
+  background:var(--wh);border:3px solid var(--bk);border-radius:16px;
+  padding:1.1rem 1.25rem;text-align:center;
+  box-shadow:5px 5px 0 rgba(0,0,0,.25);
+  position:relative;overflow:hidden;
+}
+.reward-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--p) 0,var(--p) 12px,#FFDD00 12px,#FFDD00 24px);
+}
+.reward-label{font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.12em;color:var(--p);margin-bottom:.35rem;margin-top:.2rem}
+.reward-value{font-family:'Bangers',cursive;font-size:1.6rem;letter-spacing:.04em;line-height:1.15;color:var(--bk)}
+.reward-value span{color:var(--o)}
+.reward-note{font-size:.8rem;color:#555;margin-top:.4rem;line-height:1.4}
+
+/* ── INSTRUÇÕES ── */
+.m3-bg{background:#FFF3EC}
+.m3-bg .sec-title{color:var(--bk)}
+.m3-bg .mission-tag{background:var(--o)}
+
+.ilist{display:flex;flex-direction:column;gap:.75rem}
+.iitem{
+  display:flex;align-items:flex-start;gap:.9rem;
+  background:var(--wh);border:2px solid var(--bk);border-radius:14px;
+  padding:.9rem 1rem;box-shadow:3px 3px 0 rgba(0,0,0,.12);
+}
+.iico{font-size:1.35rem;flex-shrink:0;line-height:1;margin-top:.1rem}
+.itxt{font-size:.9rem;color:#333;line-height:1.5}
+.itxt strong{color:var(--bk);display:block;margin-bottom:.12rem;font-weight:900}
+
+/* ── ENDEREÇO ── */
+.m4-bg{background:var(--r);position:relative}
+.m4-burst{
+  position:absolute;inset:0;
+  background:repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255,255,255,.1) 0deg,rgba(255,255,255,.1) 5deg,
+    transparent 5deg,transparent 10deg
+  );
+}
+.m4-bg .sec-title{color:var(--wh);-webkit-text-stroke:2px rgba(0,0,0,.2)}
+
+.addr-card{
+  background:var(--wh);border:3px solid var(--bk);border-radius:16px;
+  padding:1.4rem 1.3rem;box-shadow:5px 5px 0 rgba(0,0,0,.25);
+  position:relative;overflow:hidden;
+}
+.addr-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--r) 0,var(--r) 12px,var(--p) 12px,var(--p) 24px);
+}
+.addr-txt{color:#333;font-size:.95rem;line-height:1.7;margin-bottom:1.1rem;margin-top:.2rem}
+.addr-txt strong{color:var(--bk)}
+.map-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--o);color:var(--wh);
+  font-family:'Bangers',cursive;font-size:1.05rem;letter-spacing:.05em;
+  border:3px solid var(--bk);border-radius:12px;
+  padding:.7rem 1.5rem;text-decoration:none;
+  box-shadow:4px 4px 0 rgba(0,0,0,.3);
+  transition:transform .12s,box-shadow .12s;
+}
+.map-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(0,0,0,.3)}
+
+/* ── INSTAGRAM ── */
+.m5-bg{background:var(--p);position:relative}
+.ig-card{
+  background:var(--wh);border:3px solid var(--bk);border-radius:16px;
+  padding:1.5rem;text-align:center;
+  box-shadow:5px 5px 0 rgba(0,0,0,.25);
+  position:relative;overflow:hidden;
+}
+.ig-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);
+}
+.ig-title{font-family:'Bangers',cursive;font-size:2rem;letter-spacing:.04em;color:var(--bk);margin-bottom:.4rem;margin-top:.2rem}
+.ig-handle{font-size:1rem;font-weight:900;color:var(--p);margin-bottom:1.1rem}
+.ig-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,#833ab4,#fd1d1d);
+  color:var(--wh);font-family:'Bangers',cursive;font-size:1.05rem;letter-spacing:.05em;
+  border:3px solid var(--bk);border-radius:12px;
+  padding:.7rem 1.5rem;text-decoration:none;
+  box-shadow:4px 4px 0 rgba(0,0,0,.3);
+  transition:transform .12s,box-shadow .12s;
+}
+.ig-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(0,0,0,.3)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bk);border-top:4px solid var(--p);
+  text-align:center;padding:2rem 1.5rem;
+  color:rgba(255,255,255,.35);font-size:.75rem;line-height:1.8;
+  font-family:'Share Tech Mono',monospace;
+}
+footer strong{color:var(--o)}
+footer .ev{color:var(--p)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  #boot{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <div class="boot-title">ANIME UAI<br><span>× ALEXANDRIA BURGER</span></div>
+  <div class="boot-bar-bg"><div class="boot-bar"></div></div>
+  <div class="boot-sub">MISSÃO CARREGANDO...</div>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-burst"></div>
+
+  <!-- clouds -->
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+
+  <div class="unlocked">⚡ MISSÃO DESBLOQUEADA</div>
+  <div class="collab">🎌 ANIME UAI MURIAÉ 2026 × ALEXANDRIA BURGER</div>
+
+  <h1 class="hero-title">
+    <span class="t1">VOCÊ ACHOU</span>
+    <span class="t2">O CÓDIGO.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Esse QR Code é secreto — só quem tá aqui no Anime Uai tem acesso a isso. 🍔🎌
+  </p>
+
+  <div class="discount-hero">
+    <p class="dh-label">// RECOMPENSA DESBLOQUEADA //</p>
+    <p class="dh-pct">15%</p>
+    <p class="dh-desc">DE DESCONTO NO SEU PEDIDO</p>
+  </div>
+
+  <div class="scroll-cue">
+    <span>VER TODAS AS MISSÕES</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M7 2v10M2 8l5 4 5-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<!-- BAND -->
+<div class="band">⚔️ MISSÃO 01 — DESCONTO EXCLUSIVO ⚔️</div>
+
+<!-- ══ MISSÃO 01 ══════════════════════════════════════════ -->
+<div class="m1-bg" style="position:relative">
+  <div class="hero-burst" style="position:absolute;inset:0;opacity:.3"></div>
+  <div class="section">
+    <div class="mission-tag">🎟 MISSÃO PRINCIPAL</div>
+    <h2 class="sec-title">15% OFF<br>SÓ PRA VOCÊ</h2>
+    <div class="manga-card">
+      <p>Por estar aqui no <span class="mhl">Anime Uai Muriaé 2026</span>, você desbloqueou <span class="mhl">15% de desconto</span> em qualquer pedido na Alexandria Burger Muriaé.</p>
+      <p>Vale pra <span class="mhl">qualquer item do cardápio</span> — lanche, combo, Rodízio Prime. Você escolhe.</p>
+      <div class="how-pill">
+        <strong>⚡ COMO RESGATAR</strong>
+        <p>Chega na Alexandria, mostra esse site ou o QR Code pro atendente na hora de fechar a conta e pede o desconto.</p>
+      </div>
+      <p class="fine-txt">* Válido durante o Anime Uai. Não cumulativo com outras promoções.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BAND -->
+<div class="band">🎭 MISSÃO 02 — MISSÃO COSPLAY BÔNUS 🎭</div>
+
+<!-- ══ MISSÃO 02 ══════════════════════════════════════════ -->
+<div class="m2-bg">
+  <div class="m2-burst"></div>
+  <!-- clouds no roxo -->
+  <div class="cloud" style="width:70px;height:32px;top:5%;left:-10px;position:absolute;opacity:.2">
+    <div style="position:absolute;width:42px;height:42px;top:-18px;left:8px;background:#fff;border-radius:50%"></div>
+    <div style="position:absolute;width:30px;height:30px;top:-10px;left:30px;background:#fff;border-radius:50%"></div>
+  </div>
+  <div class="section" style="position:relative;z-index:1">
+    <div class="mission-tag" style="background:#FFDD00;color:var(--bk);border-color:var(--bk)">🎭 MISSÃO BÔNUS</div>
+    <h2 class="sec-title">TÁ DE<br>COSPLAY?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="snum">1</div>
+        <div class="stxt"><strong>Peça um combo com batata</strong> no cardápio da Alexandria.</div>
+      </div>
+      <div class="step">
+        <div class="snum">2</div>
+        <div class="stxt"><strong>Tire uma foto</strong> com seu lanche mostrando a fantasia ou cosplay.</div>
+      </div>
+      <div class="step">
+        <div class="snum">3</div>
+        <div class="stxt">
+          <strong>Poste nos Stories e marque</strong>
+          <span class="ig">@alexandriaburgermuriae</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">4</div>
+        <div class="stxt"><strong>Mostra pro atendente</strong> — o upgrade é seu na hora.</div>
+      </div>
+    </div>
+    <div class="reward-card">
+      <p class="reward-label">// RECOMPENSA DA MISSÃO //</p>
+      <p class="reward-value">UPGRADE GRÁTIS<br>no <span>Combo com Batata 🍟</span></p>
+      <p class="reward-note">Veio de cosplay + postou nos Stories marcando a Alexandria = upgrade garantido</p>
+    </div>
+  </div>
+</div>
+
+<!-- BAND -->
+<div class="band">📋 GUIA DE RESGATE — PASSO A PASSO 📋</div>
+
+<!-- ══ INSTRUÇÕES ════════════════════════════════════════ -->
+<div class="m3-bg">
+  <div class="section">
+    <div class="mission-tag">📋 COMO FUNCIONA</div>
+    <h2 class="sec-title" style="color:var(--bk)">SIMPLES<br>ASSIM.</h2>
+    <div class="ilist">
+      <div class="iitem">
+        <span class="iico">📱</span>
+        <div class="itxt"><strong>Guarda esse site</strong>Você vai precisar mostrar pro atendente pra resgatar o desconto e o upgrade.</div>
+      </div>
+      <div class="iitem">
+        <span class="iico">🍔</span>
+        <div class="itxt"><strong>Faz seu pedido</strong>O desconto de 15% vale pra qualquer item — inclusive o Rodízio Prime.</div>
+      </div>
+      <div class="iitem">
+        <span class="iico">🎭</span>
+        <div class="itxt"><strong>Tá de cosplay? Ativa a missão bônus</strong>Foto + Stories + marcar a Alexandria = upgrade no combo com batata de graça.</div>
+      </div>
+      <div class="iitem">
+        <span class="iico">✅</span>
+        <div class="itxt"><strong>Missão cumprida!</strong>Desconto na conta, upgrade na mesa — vai aproveitar!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BAND -->
+<div class="band">📍 ONDE ESTAMOS 📍</div>
+
+<!-- ══ ENDEREÇO ══════════════════════════════════════════ -->
+<div class="m4-bg">
+  <div class="m4-burst"></div>
+  <div class="section" style="position:relative;z-index:1">
+    <div class="mission-tag" style="background:var(--wh);color:var(--r);border-color:var(--bk)">📍 LOCALIZAÇÃO</div>
+    <h2 class="sec-title">VAMOS<br>TE ESPERAR!</h2>
+    <div class="addr-card">
+      <p class="addr-txt">
+        <strong>Alexandria Burger Muriaé</strong><br>
+        Muriaé — MG
+      </p>
+      <a href="https://www.google.com/maps/place/Alexandria+Burger+Muriaé/@-21.130965,-42.3680337,17z/data=!3m1!4b1!4m6!3m5!1s0xbcc7a702567605:0xfb558bfddb711e51!8m2!3d-21.130965!4d-42.3680337!16s%2Fg%2F11ycj082km?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-btn">🗺️ ABRIR NO GOOGLE MAPS</a>
+    </div>
+  </div>
+</div>
+
+<!-- BAND -->
+<div class="band">📸 SEGUE A GENTE! 📸</div>
+
+<!-- ══ INSTAGRAM ════════════════════════════════════════ -->
+<div class="m5-bg">
+  <div class="m2-burst"></div>
+  <div class="section" style="position:relative;z-index:1;padding-bottom:3rem">
+    <div class="ig-card">
+      <p class="ig-title">SEGUE A<br>ALEXANDRIA!</p>
+      <p class="ig-handle">@alexandriaburgermuriae</p>
+      <a href="https://instagram.com/alexandriaburgermuriae" target="_blank" class="ig-btn">📸 ABRIR NO INSTAGRAM</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>ALEXANDRIA BURGER MURIAÉ</strong> × <span class="ev">ANIME UAI MURIAÉ 2026</span><br>
+  Dias 18 & 19 de Julho · Promoções válidas durante o evento.<br>
+  Não cumulativas entre si ou com outras ofertas.<br><br>
+  <span style="opacity:.3">// feito com 🍔 por Prosa Agência //</span>
+</footer>
+
+</body>
+</html>
